@@ -1,12 +1,33 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Hero } from "@/components/Hero";
+import { Problem } from "@/components/Problem";
+import { Solution } from "@/components/Solution";
+import { Capabilities } from "@/components/Capabilities";
+import { UseCases } from "@/components/UseCases";
+import { CTA } from "@/components/CTA";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Hero />
+      <Problem />
+      <Solution />
+      <Capabilities />
+      <UseCases />
+      <CTA />
+      
+      {/* Footer */}
+      <footer className="border-t border-border py-12">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="text-2xl font-bold font-mono">
+              Context<span className="text-accent">Bridge</span>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              © 2025 Context Bridge. Enterprise MCP Solutions.
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
