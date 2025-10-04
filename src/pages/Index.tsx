@@ -4,10 +4,12 @@ import { Solution } from "@/components/Solution";
 import { Capabilities } from "@/components/Capabilities";
 import { UseCases } from "@/components/UseCases";
 import { CTA } from "@/components/CTA";
+import { Particles } from "@/components/Particles";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <Particles />
       <Hero />
       <Problem />
       <Solution />
