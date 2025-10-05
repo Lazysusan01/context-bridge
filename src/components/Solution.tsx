@@ -41,7 +41,7 @@ export const Solution = () => {
               {index < steps.length - 1 && (
                 <div className="hidden md:block absolute top-20 left-[60%] w-full h-[2px] bg-gradient-to-r from-accent/50 to-transparent" />
               )}
-              <Card className="p-8 bg-card border-border hover:border-accent/50 transition-all duration-300 relative">
+                <Card className="p-8 bg-card border-border hover:border-accent/50 relative">
                 <div className="text-6xl font-bold text-accent/20 mb-4 font-mono">
                   {step.number}
                 </div>

@@ -1,15 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Database, Zap } from "lucide-react";
 
-export const Hero = () => {
+interface HeroProps {
+  onConsultationClick?: () => void;
+}
+
+export const Hero = ({ onConsultationClick }: HeroProps) => {
+  const handleDemoClick = () => {
+    window.open('https://modelcontextprotocol.io', '_blank');
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Grid background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)]" />
-      
       {/* Accent glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] animate-glow-pulse" />
-      
+
       <div className="container relative z-10 px-4 md:px-6">
         <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-in-up">
           {/* Badge */}
@@ -33,11 +38,11 @@ export const Hero = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-            <Button variant="hero" size="lg" className="group">
+            <Button variant="hero" size="lg" className="group" onClick={onConsultationClick}>
               Schedule Consultation
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button variant="outline" size="lg">
+            <Button variant="outline" size="lg" onClick={handleDemoClick}>
               <Database className="mr-2 w-4 h-4" />
               View Demo
             </Button>

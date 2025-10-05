@@ -55,7 +55,7 @@ export const CTA = () => {
                 Get In Touch
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
-              <Button variant="outline" size="lg">
+              <Button variant="outline" size="lg" onClick={() => window.open('https://modelcontextprotocol.io/docs', '_blank')}>
                 View Technical Docs
               </Button>
             </div>

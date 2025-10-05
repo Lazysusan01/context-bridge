@@ -36,7 +36,7 @@ export const Problem = () => {
           {problems.map((problem, index) => (
             <Card
               key={index}
-              className="p-6 bg-card border-border hover:border-accent/50 transition-all duration-300 group"
+              className="p-6 bg-card border-border hover:border-accent/50 hover:opacity-80 transition-all duration-300 group"
             >
               <div className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center mb-4 group-hover:bg-accent/10 transition-colors">
                 <problem.icon className="w-6 h-6 text-accent" />

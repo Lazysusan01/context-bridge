@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Hero } from "@/components/Hero";
 import { Problem } from "@/components/Problem";
 import { Solution } from "@/components/Solution";
@@ -7,16 +8,29 @@ import { CTA } from "@/components/CTA";
 import { Particles } from "@/components/Particles";
 
 const Index = () => {
+  const ctaRef = useRef<HTMLDivElement>(null);
+
+  const handleConsultationClick = () => {
+    ctaRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Trigger the modal after scrolling
+    setTimeout(() => {
+      const ctaButton = ctaRef.current?.querySelector('button') as HTMLButtonElement;
+      ctaButton?.click();
+    }, 1000);
+  };
+
   return (
     <div className="min-h-screen bg-background relative">
       <Particles />
-      <Hero />
+      <Hero onConsultationClick={handleConsultationClick} />
       <Problem />
       <Solution />
       <Capabilities />
       <UseCases />
-      <CTA />
-      
+      <div ref={ctaRef}>
+        <CTA />
+      </div>
+
       {/* Footer */}
       <footer className="border-t border-border py-12">
         <div className="container px-4 md:px-6">
